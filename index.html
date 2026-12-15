@@ -21,7 +21,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.58 "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; }
   h1, h2, h3, p { margin: 0; }
-  .page-header, .timeline-scroll, .comparison { max-inline-size: 640px; }
+  .page-header, .timeline-scroll { max-inline-size: 640px; }
   .page-header { padding: 12px 0 8px; }
   h1 { font-size: clamp(23px, 4.3vw, 29px); line-height: 1.22; letter-spacing: -.025em; }
   .intro { margin-top: 6px; font-size: 12px; color: var(--quiet); }
@@ -100,16 +100,6 @@
   .brace.mag svg { transform: scaleX(-1); }
   .brace-label { display: flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 750; line-height: 1.1; letter-spacing: .5px; writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; }
   .brace-number { display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 3px; writing-mode: horizontal-tb; letter-spacing: 0; }
-  .stage-summary h3 a { float: right; color: inherit; font-weight: 500; text-underline-offset: 2px; }
-  .comparison { overflow-x: auto; padding-block: 12px; }
-  .comparison table { width: 100%; min-width: 548px; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
-  .comparison caption { color: var(--dry); text-align: left; font-size: 17px; font-weight: 800; padding-bottom: 8px; }
-  .comparison th, .comparison td { padding: 8px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-  .comparison thead { background: var(--dry); color: light-dark(#fff, #10141a); }
-  .comparison tbody { background: var(--panel); }
-  .comparison tbody tr:nth-child(even) { background: color-mix(in srgb, var(--dry) 5%, var(--panel)); }
-  .comparison a { color: var(--dry); text-underline-offset: 3px; }
-  .comparison strong { display: block; color: var(--dry); margin-bottom: 2px; }
   @media (max-width: 565px) {
     .timeline-scroll { overflow-x: auto; }
   }
@@ -119,10 +109,7 @@
     .timeline-scroll { overflow: visible; }
     .timeline { min-width: 0; }
     .era { break-inside: avoid; }
-    .event, .stage-summary, .stage-transition, .comparison { print-color-adjust: exact; }
-    .comparison { break-inside: avoid; overflow: visible; }
-    .comparison table { min-width: 0; }
-    .stage-summary h3 a { display: none; }
+    .event, .stage-summary, .stage-transition { print-color-adjust: exact; }
   }
 </style>
 </head>
@@ -149,43 +136,6 @@
     </div>
   </div>
 </main>
-<section class="comparison" id="dry-comparison" aria-label="干壁第三代方案对比">
-  <table>
-    <caption>惯性约束干壁 · 第三代材料与防护方案</caption>
-    <colgroup>
-      <col style="width: 8%"><col style="width: 19%"><col style="width: 22%"><col style="width: 23%"><col>
-    </colgroup>
-    <thead>
-      <tr><th scope="col">年份</th><th scope="col">代表项目或研究</th><th scope="col">第一壁材料设计</th><th scope="col">主要特点</th><th scope="col">相对第二代 HAPL 的变化</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>2013</td><th scope="row"><a href="#life">LIFE</a></th>
-        <td>氙气＋RAFM 钢，高负荷方案拟用 ODS 钢</td>
-        <td>间接驱动靶能承受较高气压，氙气拦截离子、缓冲 X 射线热冲击。</td>
-        <td><strong>省去钨装甲</strong>钢直接作为第一壁，免去钨与钢的连接工序。</td>
-      </tr>
-      <tr>
-        <td>2024</td><th scope="row"><a href="#structured">McGeoch 与 Obenschain</a></th>
-        <td>覆钨钢主壁＋局部纳米结构钨＋磁场</td>
-        <td>磁场将离子引向专门的收集区，减轻主壁的离子轰击。</td>
-        <td><strong>分区选材</strong>收集区拟用纳米结构钨，借助内部通道促进氦逸出。</td>
-      </tr>
-      <tr>
-        <td>2025</td><th scope="row"><a href="#blf">Blue Laser Fusion</a></th>
-        <td>钨装甲＋RAFM 钢基底＋磁场</td>
-        <td>磁场分散离子轨迹，并将 α 粒子偏转至排出口。</td>
-        <td><strong>增加磁场防护</strong>保留钨／钢分层，力求降低局部峰值热负荷。</td>
-      </tr>
-      <tr>
-        <td>2025</td><th scope="row"><a href="#pbn">Bulička 等</a></th>
-        <td>热解氮化硼（p‑BN）陶瓷样品</td>
-        <td>在 46.9 nm、1.5 ns 极紫外脉冲下，表面损伤阈值高于全部受测钨基样品。</td>
-        <td><strong>探索钨的替代材料</strong>将低原子序数陶瓷列为候选面层，证据来自样品实验。</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
 <script>
 const sources = {
   history: ['Li 等历史综述，§2', 'https://doi.org/10.1016/j.exm.2026.100044'],
@@ -392,12 +342,6 @@ for (const [year, events] of years) {
       summary.className = 'stage-summary ' + route;
       const heading = document.createElement('h3');
       heading.textContent = routes[route] + '第' + stage[1] + (route === 'dry' ? '代' : '阶段') + ' · 特点';
-      if (id === 'life') {
-        const comparison = document.createElement('a');
-        comparison.href = '#dry-comparison';
-        comparison.textContent = '四项方案对比 ↓';
-        heading.append(comparison);
-      }
       const features = document.createElement('p');
       const featureText = stage[5];
       const firstSentenceEnd = featureText.indexOf('。') + 1;
