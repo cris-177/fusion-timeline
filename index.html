@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聚变第一壁材料发展时间线</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: var(--background, light-dark(#f8fafc, #10141a));
+    --panel: var(--card, light-dark(#fff, #1a2029));
+    --ink: var(--foreground, light-dark(#132135, #e9eff8));
+    --quiet: var(--muted-foreground, light-dark(#4b586a, #b3bccb));
+    --line: var(--border, light-dark(#ced8e4, #394557));
+    --mag: light-dark(#314c69, #a6c8ef);
+    --dry: light-dark(#a33e18, #ffac81);
+    --film: light-dark(#106b53, #78dcba);
+    --thick: light-dark(#483a99, #bfb4ff);
+    --layout: 39px minmax(161px, 1fr) 44px minmax(223px, 1.24fr) 81px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.58 "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+  h1, h2, h3, p { margin: 0; }
+  .page-header, .timeline-scroll, .comparison { max-inline-size: 640px; }
+  .page-header { padding: 12px 0 8px; }
+  h1 { font-size: clamp(23px, 4.3vw, 29px); line-height: 1.22; letter-spacing: -.025em; }
+  .intro { margin-top: 6px; font-size: 12px; color: var(--quiet); }
+  .legend { display: flex; flex-wrap: wrap; gap: 5px 14px; padding: 8px 0 4px; font-size: 12px; font-weight: 700; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+  .mag { --route: var(--mag); color: var(--mag); }
+  .dry { --route: var(--dry); color: var(--dry); }
+  .film { --route: var(--film); color: var(--film); }
+  .thick { --route: var(--thick); color: var(--thick); }
+  .timeline-scroll { padding-bottom: 10px; }
+  .timeline { min-width: 548px; }
+  .column-head, .era { display: grid; grid-template-columns: var(--layout); }
+  .column-head { align-items: end; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .column-head h2 { font-size: 16px; line-height: 1.32; }
+  .left-head { grid-column: 2; text-align: right; padding-right: 8px; }
+  .right-head { grid-column: 4; padding-left: 8px; }
+  .year-head { grid-column: 3; grid-row: 1; color: var(--quiet); font-size: 11px; text-align: center; }
+  .rail-head { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 11px; font-weight: 700; }
+  .timeline-body { position: relative; }
+  .era { align-items: stretch; }
+  .lane { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-block: 5px; }
+  .left { grid-column: 2; padding-right: 8px; }
+  .right { grid-column: 4; padding-left: 8px; }
+  .year { position: relative; grid-column: 3; grid-row: 1; text-align: center; padding-top: 11px; }
+  .year::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line); }
+  .year time { position: relative; display: inline-block; min-width: 36px; max-width: 100%; padding: 2px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .event, .stage-summary, .stage-transition { position: relative; border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; background: var(--panel); color: var(--ink); }
+  .left > * { border-right: 2px solid var(--route); }
+  .right > * { border-left: 2px solid var(--route); }
+  .lane > :first-child::after { content: ""; position: absolute; top: 16px; width: 7px; height: 1px; background: var(--route); opacity: .64; }
+  .left > :first-child::after { left: calc(100% + 2px); }
+  .right > :first-child::after { right: calc(100% + 2px); }
+  .stage-transition {
+    border: 2px dashed color-mix(in srgb, var(--route) 72%, var(--line));
+    background: color-mix(in srgb, var(--route) 4%, var(--panel));
+  }
+  .stage-transition h3 { color: var(--route); font-size: 11.5px; line-height: 1.4; font-weight: 800; }
+  .stage-transition p { margin-top: 3px; font-size: 12px; line-height: 1.52; }
+  .transition-sources { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; }
+  .stage-summary {
+    padding: 0;
+    border-color: color-mix(in srgb, var(--route) 58%, var(--line));
+    background: color-mix(in srgb, var(--route) 11%, var(--panel));
+  }
+  .stage-summary h3 {
+    padding: 5px 8px;
+    border-radius: 4px 4px 0 0;
+    background: var(--route);
+    color: light-dark(#fff, #10141a);
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 750;
+  }
+  .stage-summary p { padding: 6px 8px 7px; font-size: 12px; line-height: 1.52; }
+  .stage-summary strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 800;
+  }
+  .event h3 { font-size: 14px; line-height: 1.38; font-weight: 800; color: var(--route); overflow-wrap: anywhere; }
+  .event-meta { color: var(--quiet); font-size: 10.5px; line-height: 1.45; margin-top: 2px; }
+  .event-body { font-size: 12px; line-height: 1.54; margin-top: 3px; }
+  .event-source { display: inline-block; margin-top: 3px; color: var(--quiet); font-size: 10px; line-height: 1.35; text-decoration: underline; text-underline-offset: 2px; }
+  .event-source:hover, .event-source:focus-visible { color: var(--route); }
+  .braces { position: absolute; inset: 0; pointer-events: none; }
+  .brace { position: absolute; display: flex; align-items: center; gap: 2px; justify-content: center; min-width: 0; }
+  .brace.mag { left: 2px; width: 35px; flex-direction: row-reverse; }
+  .brace.dry { right: 54px; width: 27px; }
+  .brace.film { right: 27px; width: 27px; }
+  .brace.thick { right: 0; width: 27px; }
+  .brace svg { width: 9px; height: 100%; flex: 0 0 9px; overflow: visible; }
+  .brace.mag svg { transform: scaleX(-1); }
+  .brace-label { display: flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 750; line-height: 1.1; letter-spacing: .5px; writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; }
+  .brace-number { display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 3px; writing-mode: horizontal-tb; letter-spacing: 0; }
+  .stage-summary h3 a { float: right; color: inherit; font-weight: 500; text-underline-offset: 2px; }
+  .comparison { overflow-x: auto; padding-block: 12px; }
+  .comparison table { width: 100%; min-width: 548px; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+  .comparison caption { color: var(--dry); text-align: left; font-size: 17px; font-weight: 800; padding-bottom: 8px; }
+  .comparison th, .comparison td { padding: 8px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .comparison thead { background: var(--dry); color: light-dark(#fff, #10141a); }
+  .comparison tbody { background: var(--panel); }
+  .comparison tbody tr:nth-child(even) { background: color-mix(in srgb, var(--dry) 5%, var(--panel)); }
+  .comparison a { color: var(--dry); text-underline-offset: 3px; }
+  .comparison strong { display: block; color: var(--dry); margin-bottom: 2px; }
+  @media (max-width: 565px) {
+    .timeline-scroll { overflow-x: auto; }
+  }
+  @media print {
+    :root { color-scheme: light; }
+    body { background: white; }
+    .timeline-scroll { overflow: visible; }
+    .timeline { min-width: 0; }
+    .era { break-inside: avoid; }
+    .event, .stage-summary, .stage-transition, .comparison { print-color-adjust: exact; }
+    .comparison { break-inside: avoid; overflow: visible; }
+    .comparison table { min-width: 0; }
+    .stage-summary h3 a { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>聚变第一壁材料发展时间线</h1>
+  <p class="intro">1970 年代至 2026 年 · 按材料与防护结构的变化归纳各路线的阶段。年份标示代表性研究，方案可并行发展。</p>
+  <div class="legend" aria-label="惯性约束三种腔室防护方案">
+    <span class="dry">固体干壁</span><span class="film">薄液壁</span><span class="thick">厚液壁</span>
+  </div>
+</header>
+<main class="timeline-scroll" aria-label="磁约束与惯性约束共用时间轴">
+  <div class="timeline">
+    <header class="column-head">
+      <h2 class="left-head mag">磁约束</h2>
+      <div class="year-head">年份</div>
+      <h2 class="right-head">惯性约束</h2>
+      <div class="rail-head" aria-label="惯性约束各路线分期花括号">
+        <span class="dry">干壁</span><span class="film">薄壁</span><span class="thick">厚壁</span>
+      </div>
+    </header>
+    <div class="timeline-body" id="timeline-body">
+      <div class="braces" id="braces" aria-label="路线分期"></div>
+    </div>
+  </div>
+</main>
+<section class="comparison" id="dry-comparison" aria-label="干壁第三代方案对比">
+  <table>
+    <caption>惯性约束干壁 · 第三代材料与防护方案</caption>
+    <colgroup>
+      <col style="width: 8%"><col style="width: 19%"><col style="width: 22%"><col style="width: 23%"><col>
+    </colgroup>
+    <thead>
+      <tr><th scope="col">年份</th><th scope="col">代表项目或研究</th><th scope="col">第一壁材料设计</th><th scope="col">主要特点</th><th scope="col">相对第二代 HAPL 的变化</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2013</td><th scope="row"><a href="#life">LIFE</a></th>
+        <td>氙气＋RAFM 钢，高负荷方案拟用 ODS 钢</td>
+        <td>间接驱动靶能承受较高气压，氙气拦截离子、缓冲 X 射线热冲击。</td>
+        <td><strong>省去钨装甲</strong>钢直接作为第一壁，免去钨与钢的连接工序。</td>
+      </tr>
+      <tr>
+        <td>2024</td><th scope="row"><a href="#structured">McGeoch 与 Obenschain</a></th>
+        <td>覆钨钢主壁＋局部纳米结构钨＋磁场</td>
+        <td>磁场将离子引向专门的收集区，减轻主壁的离子轰击。</td>
+        <td><strong>分区选材</strong>收集区拟用纳米结构钨，借助内部通道促进氦逸出。</td>
+      </tr>
+      <tr>
+        <td>2025</td><th scope="row"><a href="#blf">Blue Laser Fusion</a></th>
+        <td>钨装甲＋RAFM 钢基底＋磁场</td>
+        <td>磁场分散离子轨迹，并将 α 粒子偏转至排出口。</td>
+        <td><strong>增加磁场防护</strong>保留钨／钢分层，力求降低局部峰值热负荷。</td>
+      </tr>
+      <tr>
+        <td>2025</td><th scope="row"><a href="#pbn">Bulička 等</a></th>
+        <td>热解氮化硼（p‑BN）陶瓷样品</td>
+        <td>在 46.9 nm、1.5 ns 极紫外脉冲下，表面损伤阈值高于全部受测钨基样品。</td>
+        <td><strong>探索钨的替代材料</strong>将低原子序数陶瓷列为候选面层，证据来自样品实验。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<script>
+const sources = {
+  history: ['Li 等历史综述，§2', 'https://doi.org/10.1016/j.exm.2026.100044'],
+  jet: ['JET 改造运行报告', 'https://doi.org/10.1088/0029-5515/53/10/104002'],
+  retention: ['JET 燃料滞留对照', 'https://doi.org/10.1088/0029-5515/53/8/083023'],
+  aug: ['ASDEX Upgrade 团队总结', 'https://doi.org/10.1109/TPS.2014.2298253'],
+  east: ['EAST 项目组回顾', 'https://doi.org/10.1007/s43673-023-00080-9'],
+  iter: ['ITER 团队换材论文，§1、§7', 'https://doi.org/10.1016/j.nme.2024.101854'],
+  hylife1: ['LLNL 最终报告，§2、§5.1', 'https://www.osti.gov/servlets/purl/6124368'],
+  hylife2: ['Moir 等最终报告，期刊第 5–6 页', 'https://www.ralphmoir.com/media/hylifeII.pdf#page=2'],
+  sombrero: ['1992 年最终报告，第 14 页', 'https://www.osti.gov/servlets/purl/833813#page=14'],
+  wetHistory: ['Mogahed，早期方案对照', 'https://fti.neep.wisc.edu/fti.neep.wisc.edu/aries/MTG0402/mogahed.pdf#page=3'],
+  wetSupply: ['洛斯阿拉莫斯，图 2 与正文', 'https://www.osti.gov/servlets/purl/4266653#page=7'],
+  niobium: ['洛斯阿拉莫斯，覆锂铌温升计算，图 16', 'https://www.osti.gov/servlets/purl/4266653#page=18'],
+  hiball: ['HIBALL‑II，表 6.2‑3', 'https://publikationen.bibliothek.kit.edu/270021618/3812933#page=164'],
+  osiris: ['1992 年最终报告，第 23–25 页', 'https://www.osti.gov/servlets/purl/833813#page=23'],
+  prometheus: ['设计报告，第 6.3-15 页', 'https://qedfusion.org/LIB/REPORT/OTHER/PROMETHEUS/chap6b.pdf#page=15'],
+  hapl: ['Sethian 等，第 163、170–173 页', 'https://doi.org/10.1016/j.jnucmat.2005.08.015'],
+  cascade: ['KOYO‑F 概念设计，第 820 页', 'https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2006_12/8212SPall.pdf#page=5'],
+  koyo: ['【11】KOYO‑F，第 8 页图 9 及正文', 'https://www-pub.iaea.org/mtcd/meetings/fec2008/if_p7-19.pdf#page=8'],
+  koyoReason: ['【11】第 2 页引言', 'https://www-pub.iaea.org/mtcd/meetings/fec2008/if_p7-19.pdf#page=2'],
+  filmFlow: ['级联成膜实验与模拟', 'https://www.sciencedirect.com/science/article/pii/S0920379610003741'],
+  filmWave: ['薄液膜稳定性研究', 'https://www.sciencedirect.com/science/article/pii/S0920379614000489'],
+  lift: ['LIFT 概念设计，IAEA 会议摘要', 'https://conferences.iaea.org/event/98/contributions/11863/contribution.pdf#page=1'],
+  life: ['Meier 等，表 1、图 2', 'https://www.osti.gov/servlets/purl/1256449#page=3'],
+  lifeGas: ['Latkowski 等，第 55、60 页', 'https://local.ans.org/norcal/wp-content/uploads/2012/11/Fusion-Science-and-Technology-Volume-60-Pages-54-60.pdf#page=2'],
+  hiper: ['Garoz 等，表 1、§4.2、表 3', 'https://doi.org/10.1088/0029-5515/56/12/126014'],
+  structured: ['McGeoch 与 Obenschain，第 5、12 页', 'https://doi.org/10.1007/s10894-024-00416-9'],
+  hylife3: ['Ogando 等，HYLIFE‑III 分析', 'https://doi.org/10.1016/j.fusengdes.2024.114333'],
+  blf: ['Sunahara 等，§4.1', 'https://doi.org/10.1364/OE.575181'],
+  pbn: ['Bulička 等，图 3、图 4、表 1', 'https://doi.org/10.1016/j.jnucmat.2025.156069'],
+  athena: ['Ogando 等，摘要、§I–II、§IV', 'https://doi.org/10.1080/15361055.2026.2703935']
+};
+
+const routes = {mag: '磁约束', dry: '干壁', film: '薄液壁', thick: '厚液壁'};
+
+const years = [
+  ['1970年代', [
+    ['early-metal','mag','不锈钢、钼、钨','早期托卡马克 · 实际使用','早期托卡马克用这些金属制造面向等离子体的部件，PLT 的限制器曾采用钨。','history'],
+  ]],
+  ['1972', [
+    ['wetWall','film','液态锂薄膜','洛斯阿拉莫斯 · 早期湿壁概念','让液锂从多孔壁渗到受照面，补充每次脉冲消耗的液膜。','wetHistory','wetSupply'],
+  ]],
+  ['1974', [
+    ['suppressed','film','液锂薄膜＋铌基底','抑制烧蚀方案 · 【10】第 3、12 页','液锂覆盖铌表面以减轻烧蚀。另据洛斯阿拉莫斯的温升计算，使铌表面达到相同温升时，覆锂 1 mm 所需的入射 X 射线能量面密度超过裸铌的两倍。','wetHistory','niobium'],
+  ]],
+  ['1978', [
+    ['plt-carbon','mag','钨 → 石墨','PLT 限制器 · 装置改造','以石墨替代钨，减轻高原子序数杂质带来的辐射冷却。','history'],
+    ['hylife1','thick','液态锂射流','HYLIFE‑I · 1978 年提出，1985 年最终设计报告','用循环液锂拦截 X 射线和靶碎屑，衰减快中子并保护后方固体壁。大体积液锂带来火灾风险。','hylife1'],
+  ]],
+  ['1980–90年代', [
+    ['carbon-era','mag','石墨、碳／碳复合材料（CFC）','JET 等装置 · 实际运行','低原子序数和良好的耐热冲击性能支持碳壁应用。被侵蚀的碳会重新沉积，并夹带燃料。','retention'],
+  ]],
+  ['1981', [
+    ['hiball','film','铅锂合金＋编织碳化硅管','HIBALL‑I · 1985 年延续至 HIBALL‑II','铅锂从管内渗到管外，薄膜保护管壁免受 X 射线和碎屑冲击。管阵列内的大量液体还承担中子屏蔽。','wetHistory','hiball'],
+  ]],
+  ['1990', [
+    ['libra','film','铅锂薄膜＋多孔碳化硅管','LIBRA · 概念设计','利用多孔管向受照面供液，让铅锂薄膜覆盖管壁。','wetHistory'],
+  ]],
+  ['1992', [
+    ['sombrero','dry','碳／碳复合材料＋氙气','SOMBRERO · 概念设计','碳／碳构成第一壁并与包层结构集成。低压氙气缓冲 X 射线和碎屑的瞬时载荷。','sombrero'],
+    ['osiris','film','FLiBe 薄液膜＋多孔碳织物','OSIRIS · 概念设计','薄膜承担近表面载荷，碳织物提供固体基底。设计报告指出熔盐难以在碳上维持均匀覆盖。','osiris'],
+    ['prometheus','film','纯铅（Pb）薄膜＋多孔碳化硅','Prometheus‑L · 概念设计','液铅渗过多孔碳化硅面板，形成约 0.5 mm 保护膜，兼顾表面防护和冷却。','prometheus'],
+  ]],
+  ['1994', [
+    ['hylife2','thick','液态锂 → FLiBe 熔盐','HYLIFE‑II · 最终设计报告','采用 FLiBe（2LiF·BeF₂）厚射流负责屏蔽、取热和增殖。熔盐与结构材料的相容性仍需验证。','hylife2'],
+  ]],
+  ['1996', [
+    ['koyoEarly','film','铅锂液膜＋多孔碳化硅','KOYO · 概念设计','铅锂在腔室内表面形成保护膜。后续 KOYO‑F 沿用铅锂，改变供液方式。','wetHistory','cascade'],
+  ]],
+  ['2005', [
+    ['hapl','dry','致密钨装甲＋低活化铁素体钢','HAPL · 选材、计算与试验','钨与 F82H 钢试样经 1,000 次热循环，界面未见开裂或剥落。热分析另考察了含 ODS 低活化钢的复合基底。多孔钨也列为候选。','hapl'],
+  ]],
+  ['2006', [
+    ['cascade','film','铅锂合金＋多级供液','KOYO‑F · 概念设计','沿壁面分级补入较冷的铅锂，让受热的表层液体与内部液体混合。设计目标是在约 200 ms 内完成表面更新与冷却。','cascade'],
+  ]],
+  ['2007', [
+    ['aug','mag','钨面向等离子体部件','ASDEX Upgrade · 完成全钨 PFC 改造','分阶段以钨表面替换碳表面，积累全钨覆盖下的运行经验。需要同时控制钨杂质进入芯部。','aug'],
+  ]],
+  ['2008', [
+    ['koyo','film','三级供液的成膜验证','KOYO‑F · 水流类比实验','在试验面板上形成约 5 mm 厚的连续水膜，观察冷热液体混合，检验级联供液方案。','koyo'],
+  ]],
+  ['2010', [
+    ['filmFlow','film','连续液膜的形成','级联液膜 · 流动实验与模拟','对照实验与模拟，研究液体经过各级供液口后能否连续覆盖壁面。','filmFlow'],
+  ]],
+  ['2011', [
+    ['jet','mag','碳主壁 → 铍主壁，配钨偏滤器','JET · 类 ITER 壁改造后运行','铍主壁保留低原子序数优势。整套金属壁改造后的对照放电显示，长期氘滞留速率下降约一个数量级。','retention','jet'],
+  ]],
+  ['2012', [
+    ['east','mag','碳 → Ti–Zr–Mo 钼合金','EAST · 主腔室第一壁升级','主腔换用钼合金。2014 年上偏滤器、2021 年下偏滤器再分别换为全钨，体现面层选择因部件而异。','east'],
+  ]],
+  ['2013', [
+    ['life','dry','氙气防护＋低活化钢第一壁','LLNL LIFE · 间接驱动电站概念','间接驱动靶能承受较高气压。氙气拦截离子、缓冲 X 射线热冲击，使低活化铁素体／马氏体钢（RAFM）可直接做第一壁。高负荷方案拟用氧化物弥散强化钢（ODS）。','life','lifeGas'],
+  ]],
+  ['2014', [
+    ['filmWave','film','液膜的稳定性','薄液膜 · 失稳条件分析','研究蒸发产生的气流如何影响液面波动，判断液膜在什么条件下会失稳。','filmWave'],
+  ]],
+  ['2016', [
+    ['hiper','dry','第二代钨／钢壁的疲劳寿命','HiPER · 热机械模拟','模型采用 1 mm 钨装甲和 10 mm ODS‑RAFM 钢基底。示范堆每发 154 MJ、每秒 10 发，腔室半径 6.5 m。模型预测约 100 万次循环（28 小时）后钨表面可能萌生裂纹。','hiper'],
+    ['lift','film','湿壁试验腔与铅锂包层','LIFT · 试验堆概念设计','项目规划在后期考察湿壁长期运行，并测试未来电站的候选材料。','lift'],
+  ]],
+  ['2024', [
+    ['iter','mag','铍装甲 → 钨装甲','ITER · 主腔室第一壁新基线','利用钨的高熔点和较高溅射阈值改善抗熔化和抗侵蚀能力，同时增加对钨杂质和等离子体辐射的控制要求。','iter'],
+    ['structured','dry','覆钨钢主壁＋局部纳米结构钨','McGeoch 与 Obenschain · 中试堆概念设计','磁场将离子引向两端的收集区，减轻主壁轰击。收集区拟利用纳米结构钨的内部通道促进氦逸出，缓解氦积累。','structured'],
+    ['hylife3','thick','FLiBe 射流＋双侧激光入射','HYLIFE‑III · 初步中子学分析','沿用 FLiBe，以更少的激光穿口改善腔室的中子屏蔽。','hylife3'],
+  ]],
+  ['2025', [
+    ['blf','dry','钨装甲＋RAFM 钢基底＋磁场','Blue Laser Fusion · 概念设计','保留钨／钢分层。拟用磁场分散离子轨迹，将 α 粒子偏转至排出口，以减轻局部热负荷。','blf'],
+    ['pbn','dry','热解氮化硼（p‑BN）','Bulička 等 · 陶瓷样品辐照实验','在波长 46.9 nm、脉宽 1.5 ns 的极紫外辐照下，p‑BN 的表面损伤阈值高于全部受测钨基样品。','pbn'],
+  ]],
+  ['2026', [
+    ['athena','thick','FLiBe 射流＋含 FLiBe 的包层','Xcimer Athena · 中试电站预概念设计','沿用熔盐并调整束口与射流布置。按 0.25 Hz 评估，为发间清理留出时间，中子学计算定位局部屏蔽薄弱区。','athena'],
+  ]],
+];
+
+const stages = [
+  ['mag','一','early-metal','early-metal','早期金属','不锈钢便于加工，钼和钨耐高温。'],
+  ['mag','二','plt-carbon','carbon-era','低原子序数碳壁','石墨和碳／碳复合材料耐热冲击。碳的原子序数低，可减轻杂质引起的等离子体辐射损失。'],
+  ['mag','三','aug','iter','金属组合与钨基工程化','按部件分别选用铍、钼合金和钨。钨耐高温、抗溅射。'],
+  ['dry','一','sombrero','sombrero','碳基壁与气体缓冲','碳／碳复合材料兼作受照面和壁体。氙气把靶释放的短时能量分散到更长时间传向壁面。'],
+  ['dry','二','hapl','hapl','钨装甲与钢基底分工','高熔点钨装甲承受脉冲热负荷。低活化钢提供支撑并导出热量。',['hiper','hiper','钨／钢寿命评估']],
+  ['dry','三','life','life','氙气防护钢壁','多种材料与防护方案并行。氙气缓冲热冲击，磁场偏转离子。纳米结构钨旨在促进氦逸出，热解氮化硼在极紫外脉冲下表现出较高的损伤阈值。',['structured','pbn','分区防护与材料筛选']],
+  ['film','一','wetWall','suppressed','液锂覆膜防护','可补充的液锂薄膜保护金属壁。液膜先吸收 X 射线和靶碎屑的能量，减轻固体表面烧蚀。'],
+  ['film','二','hiball','koyoEarly','液体与基底选材','多种液体与多孔基底组合并行探索。铅锂、液铅或熔盐覆盖受照面，碳化硅或碳织物提供支撑和供液通道。'],
+  ['film','三','cascade','filmWave','铅锂液膜的级联供液与更新','KOYO‑F 采用级联供液更新铅锂液膜。沿壁面分级补入较冷的铅锂，使受热的表层与较冷的内部液体混合，加快液面冷却。'],
+  ['thick','一','hylife1','hylife1','液锂射流','厚液锂射流可更新，并兼顾中子屏蔽、取热和氚增殖。'],
+  ['thick','二','hylife2','hylife2','改用熔盐','FLiBe 熔盐不燃，继续承担中子屏蔽、取热和氚增殖。'],
+  ['thick','三','hylife3','athena','束口和发间恢复','防护介质继续用 FLiBe。设计重点转向束口处的中子屏蔽，以及射流重建和下一发前的腔室清理。'],
+];
+
+const transitions = {
+  'plt-carbon': ['一', '更换限制器材料', 'PLT 的钨限制器受到轰击后发生溅射。进入等离子体的钨杂质增加了辐射损失，使等离子体冷却。PLT 因此改用低原子序数的石墨。', 'history'],
+  aug: ['二', '改用金属壁', '碳壁的侵蚀产物重新沉积时会夹带燃料，限制长时间运行。JET 用铍主壁配钨偏滤器降低燃料滞留。ITER 主壁设计另因熔化和侵蚀寿命考虑，从铍改为钨。', 'retention', 'iter'],
+  hapl: ['一', '从碳基壁到钨／钢', '碳的化学侵蚀和辐照增强升华会造成材料损失，碳再沉积还会夹带燃料。HAPL 因此优先研究钨装甲与低活化钢基底。', 'hapl'],
+  life: ['二', '减轻热疲劳与氦积累', '钨装甲反复受热、冷却后可能开裂，植入的氦积累后可能引起剥落。LIFE 利用氙气削弱热脉冲，省去钨装甲。另有方案保留钨，用磁场把离子引向专门的收集区。', 'hapl','lifeGas','structured'],
+  hiball: ['一', '兼顾蒸发与壁面覆盖', '纯锂蒸气压较高，增加发间抽气负担。HIBALL 探索蒸气压较低的铅锂，利用多孔碳化硅管向表面补液。同期各项目对液体和基底有不同选择。', 'hiball', 'wetHistory'],
+  cascade: ['二', '在下一发前冷却液面', 'KOYO‑F 设计中两发仅隔 250 ms。若液膜呈简单层流，表面温度过高，蒸气难以及时冷凝。团队沿用铅锂，提出级联供液来加强冷热混合。', 'koyoReason'],
+  hylife2: ['一', '从液锂改用熔盐', '液态锂有火灾风险，且原设计的氚库存较大。HYLIFE‑II 因此用不燃的 FLiBe 代替液锂，并保留厚射流屏蔽。', 'hylife2'],
+  hylife3: ['二', '沿用熔盐，改进腔室防护', '束口会在液体屏蔽中留下中子泄漏通道。HYLIFE‑III 用较少的穿口改善屏蔽。Athena 调整射流和束口布置，并为发间清理留出时间。', 'hylife3', 'athena'],
+};
+
+const timeline = document.querySelector('#timeline-body');
+const braces = document.querySelector('#braces');
+const stagesByFirstEvent = new Map(stages.map(stage => [stage[2], stage]));
+// 同一代的研究在时间轴上可能被其他代的节点隔开，续段只画花括号。
+const braceRanges = [];
+for (const [route, number, start, end, title, , ...continuations] of stages) {
+  braceRanges.push([route, number, 'summary-' + start, end, title]);
+  for (const range of continuations) {
+    braceRanges.push([route, number, ...range]);
+  }
+}
+
+function appendSources(card, references, separator = ' · ') {
+  for (const [index, key] of references.entries()) {
+    const [label, url] = sources[key];
+    const link = document.createElement('a');
+    link.className = 'event-source';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    if (index > 0 && separator) card.append(document.createTextNode(separator));
+    card.append(link);
+  }
+}
+
+for (const [year, events] of years) {
+  const row = document.createElement('section');
+  row.className = 'era';
+  row.setAttribute('aria-label', year);
+  const left = document.createElement('div');
+  left.className = 'lane left';
+  const right = document.createElement('div');
+  right.className = 'lane right';
+  const marker = document.createElement('div');
+  marker.className = 'year';
+  const time = document.createElement('time');
+  time.textContent = year;
+  if (/^\d{4}$/.test(year)) time.dateTime = year;
+  marker.append(time);
+  row.append(left, marker, right);
+  for (const [id, route, material, context, description, ...references] of events) {
+    const lane = route === 'mag' ? left : right;
+    const stage = stagesByFirstEvent.get(id);
+    if (stage) {
+      const transition = transitions[id];
+      if (transition) {
+        const [previous, title, reason, ...references] = transition;
+        const note = document.createElement('aside');
+        note.className = 'stage-transition ' + route;
+        const heading = document.createElement('h3');
+        heading.textContent = previous + ' → ' + stage[1] + ' · ' + title;
+        const details = document.createElement('p');
+        details.textContent = reason;
+        const citations = document.createElement('footer');
+        citations.className = 'transition-sources';
+        appendSources(citations, references, '');
+        note.append(heading, details, citations);
+        lane.append(note);
+      }
+      const summary = document.createElement('aside');
+      summary.id = 'summary-' + id;
+      summary.className = 'stage-summary ' + route;
+      const heading = document.createElement('h3');
+      heading.textContent = routes[route] + '第' + stage[1] + (route === 'dry' ? '代' : '阶段') + ' · 特点';
+      if (id === 'life') {
+        const comparison = document.createElement('a');
+        comparison.href = '#dry-comparison';
+        comparison.textContent = '四项方案对比 ↓';
+        heading.append(comparison);
+      }
+      const features = document.createElement('p');
+      const featureText = stage[5];
+      const firstSentenceEnd = featureText.indexOf('。') + 1;
+      const mainFeature = document.createElement('strong');
+      mainFeature.textContent = featureText.slice(0, firstSentenceEnd);
+      features.append(mainFeature, document.createTextNode(featureText.slice(firstSentenceEnd)));
+      summary.append(heading, features);
+      lane.append(summary);
+    }
+    const card = document.createElement('article');
+    card.id = id;
+    card.className = 'event ' + route;
+    const title = document.createElement('h3');
+    title.textContent = material;
+    const meta = document.createElement('p');
+    meta.className = 'event-meta';
+    meta.textContent = (route === 'mag' ? '' : routes[route] + ' · ') + context;
+    const body = document.createElement('p');
+    body.className = 'event-body';
+    body.textContent = description;
+    card.append(title, meta, body);
+    appendSources(card, references);
+    lane.append(card);
+  }
+  timeline.append(row);
+}
+
+const svgNS = 'http://www.w3.org/2000/svg';
+
+function drawBraces() {
+  const base = timeline.getBoundingClientRect().top;
+  const group = document.createDocumentFragment();
+  for (const [route, number, start, end, title] of braceRanges) {
+    const y = document.getElementById(start).getBoundingClientRect().top - base + 2;
+    const h = document.getElementById(end).getBoundingClientRect().bottom - base - y - 2;
+    const mid = h / 2;
+    const turn = Math.min(13, h / 5);
+    const brace = document.createElement('div');
+    brace.className = 'brace ' + route;
+    brace.style.top = y + 'px';
+    brace.style.height = h + 'px';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 11 ' + h);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', [
+      'M 1 1', 'Q 6 1 6 ' + turn, 'V ' + (mid - turn),
+      'Q 6 ' + mid + ' 10 ' + mid, 'Q 6 ' + mid + ' 6 ' + (mid + turn),
+      'V ' + (h - turn), 'Q 6 ' + (h - 1) + ' 1 ' + (h - 1)
+    ].join(' '));
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.append(path);
+    const label = document.createElement('span');
+    label.className = 'brace-label';
+    label.setAttribute('aria-label', '第' + number + (route === 'dry' ? '代 ' : '阶段 ') + title);
+    const badge = document.createElement('span');
+    badge.className = 'brace-number';
+    badge.textContent = number;
+    label.append(badge, document.createTextNode(title));
+    brace.append(svg, label);
+    group.append(brace);
+  }
+  braces.replaceChildren(group);
+}
+
+new ResizeObserver(drawBraces).observe(timeline);
+document.fonts.ready.then(drawBraces);
+</script>
+</body>
+</html>
